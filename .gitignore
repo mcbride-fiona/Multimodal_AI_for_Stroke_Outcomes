@@ -1,0 +1,64 @@
+# ── Medical imaging data ─────────────────────────────────────────────────────
+datasets/
+**/*.dcm
+**/*.nii
+**/*.nii.gz
+**/*.mha
+**/*.mhd
+
+# ── Model weights & large binaries ───────────────────────────────────────────
+*.pt
+*.pth
+*.ckpt
+*.h5
+*.npy
+*.npz
+*.pkl
+
+# ── Generated outputs ─────────────────────────────────────────────────────────
+model_saved/
+preds_pkl*/
+configs/json/
+reports/
+plots/
+plots_overall/
+split_comparison/
+output/
+outputs/
+runs/
+ensemble_results/
+explainability_results/
+
+# ── Logs ──────────────────────────────────────────────────────────────────────
+log/
+slurm_log/
+tensorboard/
+wandb/
+*.out
+*.err
+
+# ── Plotting and analysis scripts ─────────────────────────────────────────────
+plot_paper_figures.py
+plot_model_comparison.py
+plot_ensemble_results.py
+plot_late_fusion_results.py
+plot_aggregate_comparison.py
+compare_models.py
+compare_splits.py
+ensemble_baseline.py
+explainability.py
+scripts/
+
+# ── Python cruft ──────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.env
+.venv
+
+# ── Notebook cruft ────────────────────────────────────────────────────────────
+*.ipynb_checkpoints/
+
+# ── Misc ──────────────────────────────────────────────────────────────────────
+.DS_Store

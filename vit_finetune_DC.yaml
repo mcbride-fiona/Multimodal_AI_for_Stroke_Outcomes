@@ -1,0 +1,102 @@
+MODEL:
+  NAME: vit
+  PRETRAINED: /path/to/pretrained_vit_weights.pth
+  DIR: ./model_saved
+  SAVE_NAME: vit_stroke_cross_attn.pt
+  ROI: [96, 96, 96]
+  IN_CHANS: 3
+  USE_TEXT: True
+DATA:
+  BASE_PATH: /path/to/image/data
+  CSV_PATH: /path/to/dataset.csv
+  CACHE_DIR: /path/to/monai/cache
+  TEXT_EMBEDDINGS_PATH: /path/to/text_embeddings.pkl
+  NUM_WORKERS: 4
+  CACHE_NUM: -1
+  CACHE_RATE: 1.0
+  NUM_CLASSES: 7
+  NUM_TABPFN_FEATURES: 192
+  DEMO_COLS:
+    #- 'Age'
+    - 'InitialNIHSS'
+    #- 'Race combined'
+    #- 'Sex'
+  HISTORY_COLS:
+   #- 'History of afib/flutter'
+   #- 'History of prosthetic heart valve'
+   #- 'History of CAD/prior MI'
+   #- 'History of Carotid Stenosis'
+   #- 'History of DM'
+   #- 'History of PVD'
+   #- 'History of HTN'
+   #- 'History of Tob'
+   #- 'History of dyslipidemia'
+   #- 'History of heart failure'
+   #- 'History of stroke/TIA'
+   #- 'History of drugs/Etoh'
+   #- 'History of obesity'
+   #- 'History of renal insufficiency'
+   #- 'History of sleep apnea'
+   #- 'History of depression'
+   #- 'History of DVT/PE'
+   #- 'History of dementia'
+   #- 'History of Cancer'
+   #- 'PrestrokeModifiedRankinScore_num'
+  RX_COLS:
+   #- 'IV thrombolytic'
+   #- 'Thrombectomy'
+  TEXT_COL: 'h&p'
+  TRAIN_SPLIT_IDX:
+    - 1
+  VAL_SPLIT_IDX:
+    - 2
+  TEST_SPLIT_IDX:
+    - 3
+TEXT:
+  MODEL_NAME: 'google/medgemma-1.5-4b-it'
+  USE_QUANTIZATION: True
+  POOLING_STRATEGY: 'mean'
+  MAX_LENGTH: 8192
+TRAIN:
+  MAX_EPOCHS: 15
+  VAL_EVERY: 1
+  BASE_LR: 0.0001
+  MIN_LR: 1.5e-8
+  PER_WARMUP: 0.1
+  TEMPERATURE: 0.5
+  BETA1: 0.9
+  BETA2: 0.999
+  WEIGHT_DECAY: 0.01
+  GRAD_CLIP: 0.0
+  OPTIMIZER: AdamW
+  SCHEDULER: cosine
+  USE_CORAL: False
+  LOCK: False
+  LORA: False
+VIT:
+  INPUT_SIZE: [96, 96, 96]
+  PATCH_SIZE: [12, 12, 12]
+  IN_CHANS: 3
+  DROPOUT_RATE: 0.
+  PATCH_EMBED: 'conv'
+  POS_EMBED: 'sincos'
+  NORM_LAYER: 'layernorm'
+  SPATIAL_DIMS: 3
+  HIDDEN_SIZE: 768
+  NUM_LAYERS: 12
+  MLP_DIM: 3072
+  NUM_HEADS: 12
+  NUM_PATCHES: 8
+  NUM_REGISTER_TOKENS: 0
+  PATCHES_OVERLAP: 0.2
+  POOLING: 'cls'
+  CLASSIFICATION: False
+  USE_BIAS: False
+WANDB:
+  WANDB_ENABLE: False
+  PROJECT: vit_stroke
+LOG:
+  FILENAME: vit_stroke
+SEED: 42
+AMP_ENABLE: true
+OUTPUT: ./configs/json
